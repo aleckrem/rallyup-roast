@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --color-roast-pink: #FF2D6B;
+  --color-roast-yellow: #FFE600;
+  --color-roast-bg: #0a0a0a;
+  --color-roast-card: #141414;
+  --color-roast-muted: #1a1a1a;
+  --color-roast-border: #222222;
+  --color-roast-secondary: #888888;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+  font-family: var(--font-inter), sans-serif;
+}
+
+input::placeholder {
+  color: #444;
+}
+
+input {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Scrollbar hidden but functional */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes pulse-scale {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@utility animate-pulse-scale {
+  animation: pulse-scale 2s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-fade-in {
+  animation: fade-in 0.4s ease-out forwards;
+}
